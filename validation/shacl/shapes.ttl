@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.org/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:ArticoloShape a sh:NodeShape ;
+  sh:targetClass ex:Articolo ;
+  sh:property [ sh:path ex:date_effective ; sh:datatype xsd:date ; sh:minCount 1 ] ;
+  sh:property [ sh:path ex:title ; sh:datatype xsd:string ; sh:minCount 1 ] .
+
+ex:CitaShape a sh:PropertyShape ;
+  sh:path ex:CITA ;
+  sh:nodeKind sh:IRI .
+
+ex:AbrogaShape a sh:PropertyShape ;
+  sh:path ex:ABROGA ;
+  sh:nodeKind sh:IRI .

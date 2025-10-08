@@ -1,0 +1,36 @@
+version: 1
+auth:
+  bff:
+    allow_origins: ["https://your-ui.example.com", "http://localhost:3000"]
+    rate_limit_per_minute: 120
+  orchestrator:
+    require_api_key: false
+    timeout_seconds: 15
+  knowledge:
+    require_api_key: false
+    ip_allowlist: ["10.0.0.0/8", "192.168.0.0/16"]
+  writer:
+    require_api_key: true
+    header_name: X-API-Key
+    allowed_callers: ["orchestrator","bff"]
+    quotas:
+      per_minute: 60
+  review:
+    require_api_key: true
+    header_name: X-API-Key
+    quotas:
+      per_minute: 60
+mtls:
+  enabled: false
+  ca_bundle_secret: mTLS-CA
+oidc:
+  enabled: false
+  issuer: ""
+  audience: ""
+timeouts:
+  default_seconds: 15
+  endpoints:
+    /search_hybrid: 5
+    /expand_graph: 8
+    /draft_answer: 15
+    /make_redline: 30

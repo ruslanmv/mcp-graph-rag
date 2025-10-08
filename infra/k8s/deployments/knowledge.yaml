@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knowledge
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: knowledge }
+  template:
+    metadata: { labels: { app: knowledge } }
+    spec:
+      containers:
+        - name: knowledge
+          image: yourrepo/knowledge:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: QDRANT_URL, value: "http://qdrant:6333" }
+            - { name: NEO4J_URI, value: "bolt://neo4j:7687" }
+            - { name: NEO4J_USER, value: "neo4j" }
+            - { name: NEO4J_PASSWORD, value: "password" }

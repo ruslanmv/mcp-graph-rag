@@ -1,0 +1,17 @@
+groups:
+  - name: graph-rag-slo
+    rules:
+      - alert: HighErrorRateBFF
+        expr: rate(http_server_requests_seconds_count{job="bff",status=~"5.."}[5m]) /
+              rate(http_server_requests_seconds_count{job="bff"}[5m]) > 0.05
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: "BFF 5xx rate > 5% for 10m"
+          runbook: "Check orchestrator and downstream dependencies"
+      - alert: HighLatencyOrch
+        expr: histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket{job=\"orchestrator\"}[5m])) by (le)) > 0.5
+        for: 10m
+        labels: { severity: page }
+        annotations:
+          summary: "Orchestrator p95 latency > 500ms"

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pytest_cache
+.venv/
+.env
+dist/
+build/
+
+# Node/Vite
+node_modules/
+dist/
+
+# Git/IDE
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Cache
+.cache/
+.coverage
+.cache-loader/
+
+# Docker
+docker-compose.override.yml

@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bff
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: bff }
+  template:
+    metadata: { labels: { app: bff } }
+    spec:
+      containers:
+        - name: bff
+          image: yourrepo/bff:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: ORCH_URL, value: "http://orchestrator:8000" }

@@ -1,0 +1,7 @@
+CONTRATTO COMMERCIALE — SERVIZI ACCESSORI
+
+Clausola 2 — Penali
+Per ritardi superiori agli SLA si applicano penali progressive.
+
+Clausola 7 — Trasparenza dati
+L’Operatore rende disponibili i report di qualità su base mensile.

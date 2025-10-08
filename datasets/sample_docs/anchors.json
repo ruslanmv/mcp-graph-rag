@@ -1,0 +1,18 @@
+{
+  "italian_norm_sample1": {
+    "art1": {"title": "Articolo 1 — Oggetto", "page": 1, "anchor": "art1"},
+    "art2": {"title": "Articolo 2 — Definizioni", "page": 1, "anchor": "art2"},
+    "art3": {"title": "Articolo 3 — Obblighi dell’Operatore", "page": 2, "anchor": "art3"},
+    "art4": {"title": "Articolo 4 — Trasparenza", "page": 2, "anchor": "art4"},
+    "art5": {"title": "Articolo 5 — Entrata in vigore", "page": 3, "anchor": "art5"}
+  },
+  "italian_norm_sample2": {
+    "art1": {"title": "Articolo 1 — Modifiche", "page": 1, "anchor": "art1"},
+    "art2": {"title": "Articolo 2 — Abrogazioni", "page": 1, "anchor": "art2"},
+    "art3": {"title": "Articolo 3 — Decorrenza", "page": 2, "anchor": "art3"}
+  },
+  "italian_norm_sample3": {
+    "art1": {"title": "Articolo 1 — Trasparenza rafforzata", "page": 1, "anchor": "art1"},
+    "art2": {"title": "Articolo 2 — Rimedi e rimborsi", "page": 1, "anchor": "art2"}
+  }
+}

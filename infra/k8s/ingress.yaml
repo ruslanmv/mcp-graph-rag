@@ -1,0 +1,32 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: graph-rag-ingress
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: graph-rag.local
+      http:
+        paths:
+          - path: /api/chat
+            pathType: Prefix
+            backend:
+              service:
+                name: bff
+                port:
+                  number: 8000
+          - path: /writer
+            pathType: Prefix
+            backend:
+              service:
+                name: writer
+                port:
+                  number: 8000
+          - path: /review
+            pathType: Prefix
+            backend:
+              service:
+                name: review
+                port:
+                  number: 8000

@@ -1,0 +1,29 @@
+{
+  "min_citations": 2,
+  "require_anchors": true,
+  "max_length_chars": 12000,
+  "forbid_patterns": [
+    "(?i)\\bnot legal advice\\b",
+    "(?i)\\bnon sono un avvocato\\b",
+    "(?i)\\bAI (può|puo') sbagliare\\b"
+  ],
+  "pii": {
+    "standard": {
+      "regex": [
+        { "code": "PII_EMAIL", "pattern": "[\\w\\.-]+@[\\w\\.-]+", "msg": "Email address present" },
+        { "code": "PII_IBAN", "pattern": "\\b[A-Z]{2}\\d{2}[A-Z0-9]{1,30}\\b", "msg": "IBAN-like sequence present" },
+        { "code": "PII_CF", "pattern": "\\b[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]\\b", "msg": "Codice Fiscale-like sequence present" }
+      ],
+      "allow_if_cited": false
+    },
+    "strict": {
+      "regex": [
+        { "code": "PII_EMAIL", "pattern": "[\\w\\.-]+@[\\w\\.-]+", "msg": "Email address present" },
+        { "code": "PII_PHONE", "pattern": "\\b(?:\\+?39)?0?\\d{8,11}\\b", "msg": "Phone-like sequence present" },
+        { "code": "PII_IBAN", "pattern": "\\b[A-Z]{2}\\d{2}[A-Z0-9]{1,30}\\b", "msg": "IBAN-like sequence present" },
+        { "code": "PII_CF", "pattern": "\\b[A-Z]{6}\\d{2}[A-Z]\\d{2}[A-Z]\\d{3}[A-Z]\\b", "msg": "Codice Fiscale-like sequence present" }
+      ],
+      "allow_if_cited": false
+    }
+  }
+}

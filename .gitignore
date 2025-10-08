@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+.mypy_cache/
+.pytype/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node/Vite
+node_modules/
+dist/
+*.log
+pnpm-lock.yaml
+yarn.lock
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Data
+data/
+datasets/sample_docs/*.pdf
+datasets/sample_docs/*.docx
+
+# Docker / K8s
+*.local.yml
+backup/

@@ -1,0 +1,16 @@
+name: Release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and push release images
+        run: |
+          for svc in knowledge writer review orchestrator bff; do
+            docker build -f Dockerfile.$svc -t ghcr.io/${{ github.repository }}:$svc-${GITHUB_REF_NAME} .
+            docker push ghcr.io/${{ github.repository }}:$svc-${GITHUB_REF_NAME}
+          done

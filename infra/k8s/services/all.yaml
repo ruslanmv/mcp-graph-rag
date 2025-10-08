@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: knowledge
+spec:
+  selector: { app: knowledge }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: writer
+spec:
+  selector: { app: writer }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: review
+spec:
+  selector: { app: review }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orchestrator
+spec:
+  selector: { app: orchestrator }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bff
+spec:
+  selector: { app: bff }
+  ports: [{ port: 8000, targetPort: 8000 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui
+spec:
+  selector: { app: ui }
+  ports: [{ port: 3000, targetPort: 3000 }]

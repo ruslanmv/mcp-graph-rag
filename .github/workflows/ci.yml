@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  lint-type-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - name: Install deps
+        run: |
+          pip install -U pip
+          pip install ruff mypy pytest pytest-cov
+          pip install -r apps/mcp_knowledge/requirements.txt
+          pip install -r apps/orchestrator/requirements.txt
+          pip install -r apps/web_bff/requirements.txt
+          pip install -r apps/ingestion/requirements.txt
+      - name: Ruff
+        run: ruff check .
+      - name: Mypy
+        run: mypy --ignore-missing-imports .
+      - name: Unit tests
+        run: pytest -q tests/unit
+  build-images:
+    runs-on: ubuntu-latest
+    needs: lint-type-test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push images
+        run: |
+          for svc in knowledge writer review orchestrator bff; do
+            docker build -f Dockerfile.$svc -t ghcr.io/${{ github.repository }}:$svc-${{ github.sha }} .
+            docker push ghcr.io/${{ github.repository }}:$svc-${{ github.sha }}
+          done
+  e2e:
+    runs-on: ubuntu-latest
+    needs: build-images
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start stack (compose)
+        run: docker compose -f infra/docker/docker-compose.yml up -d
+      - name: Ingest
+        run: |
+          docker exec $(docker ps --format '{{.Names}}' | grep orchestrator) \
+            sh -lc "PYTHONPATH=/app python apps/ingestion/run_once.py"
+      - name: Integration tests
+        run: |
+          pip install -U pip pytest
+          pytest -q tests/integration

@@ -1,0 +1,3 @@
+orchestrator_url: http://orchestrator:8000
+timeouts:
+  http: 15

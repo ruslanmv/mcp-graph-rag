@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: writer
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: writer }
+  template:
+    metadata: { labels: { app: writer } }
+    spec:
+      containers:
+        - name: writer
+          image: yourrepo/writer:latest
+          ports: [{ containerPort: 8000 }]
+          env:
+            - { name: S3_ENDPOINT, value: "http://minio:9000" }
+            - { name: S3_BUCKET, value: "docs" }

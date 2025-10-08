@@ -1,0 +1,6 @@
+collection: mcp_chunks
+vector_dim: 384
+distance: Cosine
+search:
+  limit: 24
+  threshold: 0.0

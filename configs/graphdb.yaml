@@ -1,0 +1,17 @@
+uri: bolt://neo4j:7687
+user: neo4j
+password: ${NEO4J_PASSWORD}
+labels:
+  norma: Norma
+  contratto: Contratto
+  articolo: Articolo
+  comma: Comma
+  clausola: Clausola
+relationships: [CONTAINS, ABROGA, MODIFICA, CITA, IMPATTA_SU]
+indexes:
+  - "CREATE CONSTRAINT IF NOT EXISTS FOR (n:Base) REQUIRE n.node_id IS UNIQUE"
+  - "CREATE INDEX IF NOT EXISTS FOR (n:Norma) ON (n.title)"
+  - "CREATE INDEX IF NOT EXISTS FOR (n:Articolo) ON (n.articolo)"
+  - "CREATE INDEX IF NOT EXISTS FOR (n:Clausola) ON (n.clausola)"
+expand:
+  hops: 2
